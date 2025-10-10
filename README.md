@@ -1,6 +1,6 @@
 # FinalProject
 
-This is a project made for IFB103 at QUT and is designed to be run on a Raspberry PI.
+This is a project made for IFB102 at QUT and is designed to be run on a Raspberry PI.
 
 ## Table of Contents
 
