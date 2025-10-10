@@ -18,7 +18,7 @@ app.use(session({
     cookie: { secure: false } // true if HTTPS
 }));
 
-const PORT = process.env.PORT || 5000; 
+const PORT = 5000; 
 const MONGO_URI = process.env.MONGO_URI;
 
 mongoose

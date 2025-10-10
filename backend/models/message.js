@@ -1,5 +1,4 @@
 import mongoose from 'mongoose';
-import { isValidElement } from 'react';
 
 const messageSchema = new mongoose.Schema({
     user: { type: String, required: true },

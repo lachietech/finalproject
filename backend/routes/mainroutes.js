@@ -1,5 +1,4 @@
 import express from 'express';
-import session from "express-session";
 import path from 'path';
 import User from '../models/users.js';
 import bcrypt from 'bcrypt';
@@ -40,6 +39,7 @@ router.post('/login', async (req, res) => {
         req.session.privateKey = privateKey;
         req.session.logged_in = true;
         req.session.username = username;
+        req.session.publicKey = user.publicKey;
         res.redirect('/app');
     } catch (err) {
         console.error('Login error:', err);
@@ -66,6 +66,7 @@ router.post('/register', async (req, res) => {
         req.session.logged_in = true;
         req.session.username = username;
         req.session.privateKey = privateKey;
+        req.session.publicKey = publicKey;
 
         res.redirect('/app');
     } catch (err) {

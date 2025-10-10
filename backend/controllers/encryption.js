@@ -1,54 +1,23 @@
 ﻿import crypto from "crypto";
 
-export function generateKeyAES() {
-    const key = crypto.randomBytes(32);
-    const iv = crypto.randomBytes(16);
-    return {
-        key: key.toString("hex"), // return the key and initialisation vector
-        iv: iv.toString("hex"),
-    };
-}
-
 export function generateKeyPairRSA() {
     // Generate RSA key pair
     const { publicKey, privateKey } = crypto.generateKeyPairSync('rsa', {
         modulusLength: 2048,
         publicKeyEncoding: {
-            type: 'pkcs1',
-            format: 'pem',
+            type: 'spki',
+            format: 'der',
         },
         privateKeyEncoding: {
-            type: 'pkcs1',
-            format: 'pem',
+            type: 'pkcs8',
+            format: 'der',
         },
     });
-    return { publicKey, privateKey };
-}
-
-export function encryptRSA(publicKey, message) {
-    // Encrypt with RSA public key
-    return crypto.publicEncrypt(publicKey, Buffer.from(message)).toString('base64');
-}
-
-export function decryptRSA(privateKey, encrypted) {
-    // Decrypt with RSA private key
-    return crypto.privateDecrypt(privateKey, Buffer.from(encrypted, 'base64')).toString();
-}
-
-export function encryptAES(key, iv, message) {
-    // Encrypt with AES key and IV
-    const cipher = crypto.createCipheriv('aes-256-cbc', Buffer.from(key, 'hex'), Buffer.from(iv, 'hex'));
-    let encrypted = cipher.update(message, 'utf8', 'base64');
-    encrypted += cipher.final('base64');
-    return encrypted;
-}
-
-export function decryptAES(key, iv, encrypted) {
-    // Decrypt with AES key and IV
-    const decipher = crypto.createDecipheriv('aes-256-cbc', Buffer.from(key, 'hex'), Buffer.from(iv, 'hex'));
-    let decrypted = decipher.update(encrypted, 'base64', 'utf8');
-    decrypted += decipher.final('utf8');
-    return decrypted;
+    var cleankey1 = publicKey.toString('base64');
+    var cleankey2 = privateKey.toString('base64');
+    console.log("Public Key (Base64):", cleankey1);
+    console.log("Private Key (Base64):", cleankey2);
+    return { publicKey: cleankey1, privateKey: cleankey2 };
 }
 
 // Vigenère cipher encryption

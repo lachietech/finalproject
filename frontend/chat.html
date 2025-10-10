@@ -4,179 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SuperChatv1</title>
-  <style>
-    /* ===== Minimal, fixed split layout (no responsive stacking) ===== */
-    * { 
-      box-sizing: border-box; 
-    }
-    html, body { 
-      height: 100%; 
-    }
-    body { 
-      margin: 0; 
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; 
-      background: #0f1115; 
-      color: #e5e7eb; 
-    }
-    .app { 
-      display: flex; 
-      height: 100vh; 
-    }
-
-    /* Left: chat list (names only) */
-    .sidebar {
-      width: 320px; 
-      border-right: 1px solid #232838; 
-      background: #12151c; 
-      display: flex; 
-      flex-direction: column;
-    }
-    .sidebar header { 
-      padding: 12px; 
-      border-bottom: 1px solid #232838; 
-    }
-    .sidebar h1 { 
-      margin: 0 0 8px; 
-      font-size: 16px; 
-      font-weight: 700; 
-    }
-
-    .search { 
-      display: flex; 
-      gap: 8px; 
-      align-items: center; 
-      background: #0b0e13; 
-      border: 1px solid #232838; 
-      border-radius: 8px; 
-      padding: 8px 10px; 
-    }
-    .search input { 
-      flex: 1; border: 0; 
-      outline: none; 
-      background: transparent; 
-      color: #e5e7eb; 
-      font-size: 14px; 
-    }
-
-    .chat-list { 
-      overflow: auto; 
-      padding: 8px; 
-    }
-    .chat-item {
-      padding: 10px 12px; 
-      border-radius: 8px; 
-      cursor: pointer; 
-      font-size: 14px; 
-      user-select: none;
-    }
-    .chat-item:hover { 
-      background: #171a22; 
-    }
-    .chat-item.active { 
-      background: #1b1f2a; 
-      border: 1px solid #232838; 
-    }
-
-    /* Right: active chat */
-    .chat { 
-      flex: 1; 
-      display: flex; 
-      flex-direction: column; 
-      min-width: 0; 
-    }
-    .chat header { 
-      padding: 12px 14px; 
-      border-bottom: 1px solid #232838; 
-      background: #12151c; 
-    }
-    .chat header .name { 
-      font-weight: 700; 
-    }
-
-    .messages { 
-      flex: 1; 
-      overflow: auto; 
-      padding: 16px; 
-      display: flex; 
-      flex-direction: column; 
-      gap: 10px; 
-    }
-    .msg { 
-      max-width: 70ch; 
-      display: flex; 
-    }
-    .msg .bubble { 
-      background: #161a24; 
-      border: 1px solid #232838; 
-      padding: 10px 12px; 
-      border-radius: 12px; 
-      font-size: 14px; 
-      line-height: 1.35; 
-    }
-    .msg.me { 
-      align-self: flex-end; 
-    }
-    .msg.me .bubble { 
-      background: #2a2f3f; 
-      border-color: #30364a; 
-    }
-
-    .composer { 
-      border-top: 1px solid #232838; 
-      padding: 10px; 
-      display: grid; 
-      grid-template-columns: 1fr auto; 
-      gap: 8px; background: #12151c; 
-    }
-    .composer input { 
-      border: 1px solid #232838; 
-      background: #0b0f16; 
-      color: #e5e7eb; 
-      padding: 10px 12px; 
-      border-radius: 10px; 
-      outline: none; 
-    }
-    .composer button { 
-      border: 0; 
-      padding: 0 16px; 
-      border-radius: 10px; 
-      font-weight: 600; 
-      background: #4f46e5; 
-      color: white; 
-      cursor: pointer; 
-    }
-    .composer button:active { 
-      transform: translateY(1px); 
-    }
-  </style>
+  <link rel="stylesheet" href="static/chat.css" />
 </head>
 <body>
   <div class="app">
     <!-- Sidebar: names only -->
     <aside class="sidebar" aria-label="Chats list">
       <header>
-        <h1>Messages</h1>
+        <h1>Let's Make Some Friends</h1>
         <label class="search" aria-label="Search users">
-          <span aria-hidden="true">🔎</span>
           <input type="text" placeholder="Search username…" name="userSearch" autocomplete="off" />
         </label>
       </header>
-
       <div class="chat-list" role="list" id="chatList">
-        <div class="chat-item active" role="listitem" data-username="frankie123">frankie123</div>
       </div>
     </aside>
-
     <!-- Active chat -->
     <section class="chat" aria-label="Active chat">
       <header>
         <div class="name" id="activeName"></div>
       </header>
-
       <main class="messages" id="messages"></main>
-
       <form class="composer" id="composer" onsubmit="return false;">
-        <input id="messageInput" type="text" placeholder="Write a message…" />
+        <textarea id="messageInput" placeholder="Write a message…" rows="1"></textarea>
         <button id="sendBtn" type="submit">Send</button>
       </form>
     </section>
