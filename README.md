@@ -54,8 +54,6 @@ SECRET_KEY=
 ## Common Scripts
 
 * `npm start` — start server
-* `npm run dev` — start server with auto-reload (e.g., nodemon)
-* `npm test` — run tests (if configured)
-* `npm run lint` — lint code (if configured)
+* `npm run dev` — start server with auto-reload (nodemon)
 
 
