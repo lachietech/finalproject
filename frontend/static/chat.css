@@ -151,7 +151,7 @@ body {
     padding: 0 18px;
     border-radius: 10px;
     font-weight: 600;
-    background: linear-gradient(90deg, #4f46e5 60%, #6e90fd 100%);
+    background: #4f46e5;
     color: white;
     cursor: pointer;
     font-size: 15px;
@@ -164,7 +164,7 @@ body {
 }
 
 
-    /* Custom scrollbar for sidebar and messages */
+/* Custom scrollbar for sidebar and messages */
 .sidebar .chat-list,
 .messages {
     scrollbar-width: thin;
