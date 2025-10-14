@@ -13,8 +13,6 @@ dotenv.config();
 
 const app = express();
 
-const key  = fs.readFileSync('../certs/pi-key.pem');
-const cert = fs.readFileSync('../certs/pi-cert.pem');
 
 // Middleware: parse incoming JSON requests
 app.use(express.json());
@@ -61,7 +59,12 @@ app.get('/', (req, res) => {
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
 });
-
-https.createServer({key: key, cert: cert}, app).listen(8080, () => {
-   console.log(`HTTPS Server running on https://localhost`);
-});
+try {
+    const key  = fs.readFileSync('../certs/pi-key.pem');
+    const cert = fs.readFileSync('../certs/pi-cert.pem');
+    https.createServer({key: key, cert: cert}, app).listen(8080, () => {
+        console.log(`HTTPS Server running on https://localhost`);
+    });
+} catch (error) {
+    console.log("Failed to start HTTPS server:", error);
+}
