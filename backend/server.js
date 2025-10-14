@@ -5,11 +5,16 @@ import mongoose from "mongoose";
 import mainroutes from "./routes/mainroutes.js";
 import chatroutes from "./routes/chatroutes.js";
 import path from "path";
+import fs from 'fs';
+import https from 'https';
 
 // Load environment variables from .env file
 dotenv.config();
 
 const app = express();
+
+const key  = fs.readFileSync('/home/pi/certs/pi-key.pem');
+const cert = fs.readFileSync('/home/pi/certs/pi-cert.pem');
 
 // Middleware: parse incoming JSON requests
 app.use(express.json());
@@ -56,3 +61,10 @@ app.get('/', (req, res) => {
 app.listen(PORT, () => {
     console.log(`API is running on http://localhost:${PORT}`);
 });
+try {
+    https.createServer({ key, cert }, app)
+        .listen(5000, () => console.log('HTTPS on :5000'));
+} catch (e) {
+    console.log("HTTPS failed to start");
+    console.log(e);
+}
