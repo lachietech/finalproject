@@ -57,14 +57,11 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(import.meta.dirname, '../../frontend/index.html'));
 });
 
-try {
-    https.createServer({ key, cert }, app)
-        .listen(443, () => console.log('HTTPS on :5000'));
-} catch (error) {
-    console.log("HTTPS failed to start");
-    console.log(error);
-    // Start the server and listen on PORT
-    app.listen(PORT, () => {
-        console.log(`API is running on http://localhost:${PORT}`);
-    });
-}
+// Start the server
+app.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+});
+
+https.createServer({key: key, cert: cert}, app).listen(8080, () => {
+   console.log(`HTTPS Server running on https://localhost`);
+});
