@@ -57,7 +57,14 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(import.meta.dirname, '../../frontend/index.html'));
 });
 
-// Start the server and listen on PORT
-// Start HTTPS server on port 4000 for webcrypto usage
-https.createServer({ key, cert }, app)
-    .listen(4000, () => console.log('HTTPS on :4000'));
+try {
+    https.createServer({ key, cert }, app)
+        .listen(443, () => console.log('HTTPS on :5000'));
+} catch (error) {
+    console.log("HTTPS failed to start");
+    console.log(error);
+    // Start the server and listen on PORT
+    app.listen(PORT, () => {
+        console.log(`API is running on http://localhost:${PORT}`);
+    });
+}
