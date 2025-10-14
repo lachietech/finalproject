@@ -58,13 +58,6 @@ app.get('/', (req, res) => {
 });
 
 // Start the server and listen on PORT
-app.listen(PORT, () => {
-    console.log(`API is running on http://localhost:${PORT}`);
-});
-try {
-    https.createServer({ key, cert }, app)
-        .listen(4000, () => console.log('HTTPS on :4000'));
-} catch (e) {
-    console.log("HTTPS failed to start");
-    console.log(e);
-}
+// Start HTTPS server on port 4000 for webcrypto usage
+https.createServer({ key, cert }, app)
+    .listen(4000, () => console.log('HTTPS on :4000'));
