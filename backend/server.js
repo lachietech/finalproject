@@ -13,8 +13,8 @@ dotenv.config();
 
 const app = express();
 
-const key  = fs.readFileSync('/home/pi/certs/pi-key.pem');
-const cert = fs.readFileSync('/home/pi/certs/pi-cert.pem');
+const key  = fs.readFileSync('../certs/pi-key.pem');
+const cert = fs.readFileSync('../certs/pi-cert.pem');
 
 // Middleware: parse incoming JSON requests
 app.use(express.json());
