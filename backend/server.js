@@ -62,7 +62,7 @@ app.listen(PORT, () => {
 try {
     const key  = fs.readFileSync('../certs/pi-key.pem');
     const cert = fs.readFileSync('../certs/pi-cert.pem');
-    https.createServer({key: key, cert: cert}, app).listen(8080, () => {
+    https.createServer({key: key, cert: cert}, app).listen(443, () => {
         console.log(`HTTPS Server running on https://localhost`);
     });
 } catch (error) {
